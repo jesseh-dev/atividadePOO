@@ -1,0 +1,357 @@
+/* ==========================================================================
+   Gerenciador de Contatos - Design moderno
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+:root {
+    --cor-primaria: #6c5ce7;
+    --cor-primaria-hover: #5a4bd6;
+    --cor-primaria-clara: #eeecfd;
+
+    --cor-sucesso: #00c896;
+    --cor-sucesso-hover: #00b085;
+
+    --cor-perigo: #ff5c5c;
+    --cor-perigo-clara: #ffecec;
+
+    --cor-texto: #1e1e2f;
+    --cor-texto-suave: #6b7280;
+
+    --cor-fundo: #f6f5fb;
+    --cor-superficie: #ffffff;
+    --cor-borda: #ececf3;
+
+    --raio: 14px;
+    --raio-pequeno: 10px;
+
+    --sombra: 0 2px 8px rgba(30, 30, 47, 0.06);
+    --sombra-hover: 0 8px 24px rgba(30, 30, 47, 0.1);
+
+    --transicao: all 0.2s ease;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 3rem 1.25rem;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background: radial-gradient(circle at top, #f0eefc 0%, var(--cor-fundo) 55%);
+    color: var(--cor-texto);
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.25rem;
+    background: linear-gradient(135deg, var(--cor-primaria), #a29bfe);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+h2 {
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--cor-texto);
+}
+
+/* Contador de contatos */
+.contador-contatos {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--cor-texto-suave);
+    font-size: 0.9rem;
+}
+
+.contador-contatos strong {
+    color: var(--cor-primaria);
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   Formulários
+   ========================================================================== */
+
+.formulario,
+.formulario-editar {
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--sombra);
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.campo label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--cor-texto-suave);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.campo input,
+.campo-busca input {
+    padding: 0.7rem 0.9rem;
+    border: 1.5px solid var(--cor-borda);
+    border-radius: var(--raio-pequeno);
+    font-size: 0.95rem;
+    font-family: inherit;
+    background-color: #fbfbfe;
+    transition: var(--transicao);
+}
+
+.campo input:focus,
+.campo-busca input:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+    background-color: var(--cor-superficie);
+    box-shadow: 0 0 0 4px var(--cor-primaria-clara);
+}
+
+/* Botões */
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: var(--raio-pequeno);
+    padding: 0.7rem 1.2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: inherit;
+    transition: var(--transicao);
+}
+
+.botao-adicionar {
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+    align-self: flex-start;
+    box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3);
+}
+
+.botao-adicionar:hover {
+    background-color: var(--cor-primaria-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(108, 92, 231, 0.4);
+}
+
+.botao-salvar {
+    background-color: var(--cor-sucesso);
+    color: #ffffff;
+    align-self: flex-start;
+    box-shadow: 0 4px 12px rgba(0, 200, 150, 0.3);
+}
+
+.botao-salvar:hover {
+    background-color: var(--cor-sucesso-hover);
+    transform: translateY(-1px);
+}
+
+.botao-deletar {
+    background-color: transparent;
+    color: var(--cor-perigo);
+    border: 1.5px solid var(--cor-perigo-clara);
+}
+
+.botao-deletar:hover {
+    background-color: var(--cor-perigo);
+    color: #ffffff;
+    border-color: var(--cor-perigo);
+}
+
+.botao-editar {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--cor-primaria-clara);
+    color: var(--cor-primaria);
+    padding: 0.6rem 1.1rem;
+    border-radius: var(--raio-pequeno);
+    font-weight: 600;
+    font-size: 0.9rem;
+    list-style: none;
+    user-select: none;
+}
+
+.botao-editar:hover {
+    background-color: #e0dcfb;
+}
+
+.botao-editar::-webkit-details-marker {
+    display: none;
+}
+
+/* ==========================================================================
+   Busca
+   ========================================================================== */
+
+.formulario-busca {
+    margin-bottom: 0.5rem;
+}
+
+.campo-busca {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.campo-busca input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.botao-buscar {
+    background-color: var(--cor-texto);
+    color: #ffffff;
+}
+
+.botao-buscar:hover {
+    background-color: #34344a;
+}
+
+.botao-limpar {
+    color: var(--cor-texto-suave);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.7rem 0.6rem;
+    transition: var(--transicao);
+}
+
+.botao-limpar:hover {
+    color: var(--cor-perigo);
+}
+
+/* ==========================================================================
+   Lista de contatos
+   ========================================================================== */
+
+.mensagem-vazia {
+    text-align: center;
+    color: var(--cor-texto-suave);
+    padding: 3rem 1rem;
+    background-color: var(--cor-superficie);
+    border: 1px dashed var(--cor-borda);
+    border-radius: var(--raio);
+}
+
+.lista-contatos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.contato {
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+    box-shadow: var(--sombra);
+    transition: var(--transicao);
+}
+
+.contato:hover {
+    box-shadow: var(--sombra-hover);
+    transform: translateY(-2px);
+}
+
+.dados-contato {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.dados-contato strong {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--cor-texto);
+}
+
+.dados-contato span {
+    font-size: 0.88rem;
+    color: var(--cor-texto-suave);
+}
+
+.acoes-contato {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    position: relative;
+}
+
+.area-editar {
+    position: relative;
+}
+
+.formulario-editar {
+    position: absolute;
+    right: 0;
+    top: 2.75rem;
+    width: 270px;
+    z-index: 10;
+    box-shadow: 0 12px 32px rgba(30, 30, 47, 0.15);
+    animation: aparecer 0.15s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================================================
+   Responsivo
+   ========================================================================== */
+
+@media (max-width: 480px) {
+    body {
+        padding: 1.5rem 1rem;
+    }
+
+    .contato {
+        flex-direction: column;
+    }
+
+    .formulario-editar {
+        position: static;
+        width: 100%;
+        margin-top: 0.75rem;
+        animation: none;
+    }
+}
